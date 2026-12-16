@@ -131,3 +131,6 @@
   .bf-next{flex:1;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.bf *,.bf{animation:none!important;transition:none!important}.bf-done .ring path{stroke-dashoffset:0}}
+.bf-hint{display:block;margin-top:6px;font-size:13px;color:#6B6B6B}
+.bf-huur input{padding-left:16px}
+@media (max-width:520px){.bf-kicker{letter-spacing:.16em;white-space:nowrap}.bf-time{white-space:nowrap}}

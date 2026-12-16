@@ -44,6 +44,11 @@
     go(cur+1)})});
   root.querySelectorAll('[data-back]').forEach(function(b){b.addEventListener('click',function(){go(cur-1,true)})});
 
+  // huurveld alleen tonen als het pand (deels) verhuurd is
+  var huur=root.querySelector('.bf-huur');
+  root.querySelectorAll('input[name=verhuurd]').forEach(function(i){i.addEventListener('change',function(){if(huur)huur.hidden=(i.value==='Nee'&&i.checked)})});
+  var hin=root.querySelector('#p-huur');if(hin)hin.addEventListener('input',function(){var d=hin.value.replace(/[^\d]/g,'');hin.value=d?Number(d).toLocaleString('nl-NL'):''});
+
   // teller voor kamers
   var cnt=root.querySelector('.bf-count input');
   root.querySelectorAll('.bf-count button').forEach(function(b){b.addEventListener('click',function(){
@@ -75,11 +80,11 @@
     if(!g('email')&&!g('telefoon')){fail('Vul uw telefoonnummer of e-mailadres in, zodat wij kunnen reageren.',f.telefoon);return}
     if(g('email')&&!checks.email(g('email'))){fail('Dit e-mailadres klopt niet helemaal.',f.email);return}
     var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.classList.add('busy');
-    var bericht='Pand aanbieden\nAdres: '+g('adres')+'\nPlaats: '+g('plaats')+'\nType: '+g('type')+'\nVerhuurd: '+g('verhuurd')+'\nKamers/units: '+g('kamers')+'\nOmzettingsvergunning: '+g('vergunning')+'\nToelichting: '+g('toelichting');
+    var bericht='Pand aanbieden\nAdres: '+g('adres')+'\nPlaats: '+g('plaats')+'\nType: '+g('type')+'\nVerhuurd: '+g('verhuurd')+'\nKamers/units: '+g('kamers')+'\nKale huur per maand: '+(g('huur')?'€ '+g('huur'):'')+'\nOmzettingsvergunning: '+g('vergunning')+'\nToelichting: '+g('toelichting');
     var body=new URLSearchParams();
     body.append('naam',g('naam'));if(g('email'))body.append('email',g('email'));if(g('telefoon'))body.append('telefoon',g('telefoon'));
     body.append('onderwerp','Ik wil een pand verkopen');body.append('bericht',bericht);
-    ['adres','plaats','type','verhuurd','kamers','vergunning','website'].forEach(function(k){if(g(k))body.append(k,g(k))});
+    ['adres','plaats','type','verhuurd','kamers','huur','vergunning','website'].forEach(function(k){if(g(k))body.append(k,g(k))});
     var q=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','gclid','fbclid'].forEach(function(k){if(q.get(k))body.append(k,q.get(k))});
     body.append('pagina',location.href);
     fetch(HOOK,{method:'POST',mode:'no-cors',body:body}).then(function(){

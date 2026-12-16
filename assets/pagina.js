@@ -42,7 +42,7 @@
   var bar=document.querySelector('.pg-sticky');
   if(bar&&form){
     var formVisible=true;
-    if('IntersectionObserver' in window){new IntersectionObserver(function(es){formVisible=es[0].isIntersecting;upd()},{threshold:.15}).observe(form)}
+    if('IntersectionObserver' in window){new IntersectionObserver(function(es){formVisible=es[0].isIntersecting;upd()},{threshold:0}).observe(form)}
     function upd(){bar.classList.toggle('show',window.pageYOffset>250&&!formVisible&&!form.classList.contains('sent'))}
     window.addEventListener('scroll',upd,{passive:true});upd();
   }
