@@ -1,0 +1,60 @@
+/* DesertBird kennisbank: artikelen voor eigenaren die willen verkopen */
+body{margin:0;background:#FFFFFF}
+*{box-sizing:border-box}
+a{color:#111111}a:hover{color:#6B6B6B}
+.kb{font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#111111}
+.kb-head{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid #F4F4F4}
+.kb-head>div{max-width:1240px;margin:0 auto;padding:18px clamp(20px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.kb-head nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);flex-wrap:wrap}
+.kb-head nav a{text-decoration:none;font-size:15px;font-weight:600}
+.kb-btn{text-decoration:none;font-weight:700;background:#111111;color:#FFFFFF!important;padding:12px 20px;display:inline-flex;align-items:center;gap:10px;transition:transform .3s ease,box-shadow .3s ease}
+.kb-btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(17,17,17,.25)}
+.kb-main{max-width:780px;margin:0 auto;padding:clamp(40px,6vw,88px) clamp(20px,4vw,48px)}
+.kb-crumb{font-size:13px;font-weight:600;letter-spacing:.06em;color:#6B6B6B;margin:0 0 22px}
+.kb-crumb a{color:#6B6B6B;text-decoration:none}
+.kb-kicker{margin:0 0 18px;font-size:12px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#6B6B6B}
+.kb h1{margin:0;font-size:clamp(36px,5vw,60px);font-weight:800;letter-spacing:-.045em;line-height:1.02}
+.kb-lead{margin:24px 0 0;font-size:clamp(18px,1.5vw,20px);line-height:1.65;color:#444}
+.kb-meta{margin:20px 0 0;font-size:14px;color:#6B6B6B}
+.kb article h2{font-size:clamp(24px,2.4vw,30px);font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:52px 0 12px}
+.kb article h3{font-size:19px;font-weight:800;letter-spacing:-.01em;margin:28px 0 8px}
+.kb article p,.kb article li{font-size:17px;line-height:1.75}
+.kb article p{margin:0 0 16px}
+.kb article ul,.kb article ol{padding-left:22px;margin:0 0 18px}
+.kb article li{margin-bottom:8px}
+.kb-toc{border:1px solid #E2E2E2;padding:20px 24px;margin:36px 0 0}
+.kb-toc b{display:block;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#6B6B6B;margin-bottom:10px}
+.kb-toc ol{margin:0;padding-left:20px}.kb-toc li{font-size:16px;line-height:1.7}
+.kb-note{background:#F4F4F4;padding:20px 24px;margin:28px 0;font-size:16px;line-height:1.7}
+.kb-cta{background:#111111;color:#FFFFFF;padding:clamp(28px,4vw,44px);margin:56px 0 0;position:relative;overflow:hidden}
+.kb-cta::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:260px;border:1.5px solid #2A2A2A;border-radius:999px 999px 0 0}
+.kb-cta h2{color:#FFFFFF;margin:0 0 10px!important;position:relative}
+.kb-cta p{color:#BDBDBD;margin:0 0 22px!important;position:relative}
+.kb-cta .row{display:flex;gap:12px;flex-wrap:wrap;position:relative}
+.kb-cta .w{background:#FFFFFF;color:#111111!important;text-decoration:none;font-weight:700;font-size:16px;padding:16px 22px;display:inline-flex;align-items:center;gap:10px;transition:transform .3s ease}
+.kb-cta .g{border:1.5px solid #FFFFFF;color:#FFFFFF!important;text-decoration:none;font-weight:700;font-size:15px;padding:14px 20px;display:inline-flex;align-items:center;gap:10px}
+.kb-cta .w:hover,.kb-cta .g:hover{transform:translateY(-2px)}
+.kb-faq details{border-top:1px solid #E2E2E2;padding:18px 0}
+.kb-faq details:last-child{border-bottom:1px solid #E2E2E2}
+.kb-faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.kb-faq summary::-webkit-details-marker{display:none}
+.kb-faq summary::after{content:"+";font-size:24px;font-weight:500;transition:transform .3s ease}
+.kb-faq details[open] summary::after{transform:rotate(45deg)}
+.kb-faq details p{margin:12px 0 0!important}
+.kb-more{margin:56px 0 0;display:grid;gap:12px}
+.kb-more a,.kb-list a{display:block;text-decoration:none;border:1px solid #E2E2E2;padding:20px 22px;transition:transform .4s cubic-bezier(.2,.8,.2,1),background .3s ease,color .3s ease}
+.kb-more a:hover,.kb-list a:hover{transform:translateY(-4px);background:#111111;color:#FFFFFF}
+.kb-more a b,.kb-list a b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em}
+.kb-more a span,.kb-list a span{display:block;margin-top:6px;font-size:15px;line-height:1.55;color:#6B6B6B}
+.kb-more a:hover span,.kb-list a:hover span{color:#BDBDBD}
+.kb-list{display:grid;gap:14px;margin-top:40px}
+.kb-foot{background:#111111;color:#BDBDBD}
+.kb-foot>div{max-width:1240px;margin:0 auto;padding:48px clamp(20px,4vw,48px) 36px;display:flex;flex-direction:column;gap:32px}
+.kb-foot nav{display:flex;gap:24px;flex-wrap:wrap}
+.kb-foot nav a{color:#FFFFFF;text-decoration:none;font-size:15px;font-weight:600}
+.kb-foot .bot{border-top:1px solid #2A2A2A;padding-top:22px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;letter-spacing:.04em}
+.kb-wa{position:fixed;right:18px;bottom:18px;z-index:30;background:#111111;color:#FFFFFF!important;text-decoration:none;font-family:'Plus Jakarta Sans',Arial,sans-serif;font-weight:700;font-size:15px;padding:14px 18px;display:inline-flex;align-items:center;gap:10px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+@keyframes kbUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.kb-main>*{animation:kbUp .9s cubic-bezier(.2,.8,.2,1) both}
+.kb-main>*:nth-child(2){animation-delay:.08s}.kb-main>*:nth-child(3){animation-delay:.16s}.kb-main>*:nth-child(n+4){animation-delay:.24s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
