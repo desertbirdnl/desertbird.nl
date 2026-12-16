@@ -58,3 +58,10 @@ a{color:#111111}a:hover{color:#6B6B6B}
 .kb-main>*{animation:kbUp .9s cubic-bezier(.2,.8,.2,1) both}
 .kb-main>*:nth-child(2){animation-delay:.08s}.kb-main>*:nth-child(3){animation-delay:.16s}.kb-main>*:nth-child(n+4){animation-delay:.24s}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* v2: korter, "in het kort"-blok */
+.kb-toc{background:#111111;color:#FFFFFF;border:0}
+.kb-toc b{color:#BDBDBD}
+.kb-toc ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.kb-toc li{font-size:17px;font-weight:600;line-height:1.5;padding-left:28px;position:relative}
+.kb-toc li::before{content:"✓";position:absolute;left:0;color:#FFFFFF}
+.kb article h2{margin-top:40px}
