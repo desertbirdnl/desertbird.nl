@@ -1,0 +1,54 @@
+/* DesertBird: animaties die uitnodigen om het bodformulier in te vullen */
+.bf-wrap{position:relative;min-width:0}
+/* bewegende rand rond het formulier tot de eerste klik */
+.bf-glow{position:absolute;inset:-3px;pointer-events:none;z-index:0;opacity:0;transition:opacity .6s ease;padding:3px;
+  background:conic-gradient(from var(--a,0deg),transparent 0 62%,#111111 74%,#BDBDBD 82%,transparent 90%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:lkSpin 4s linear infinite}
+.bf-wrap.lure .bf-glow{opacity:1}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes lkSpin{to{--a:360deg}}
+.bf-wrap .bf{z-index:1}
+.bf-wrap.lure{animation:lkBreath 3.6s ease-in-out infinite}
+@keyframes lkBreath{0%,100%{box-shadow:0 0 0 rgba(17,17,17,0)}50%{box-shadow:0 18px 44px rgba(17,17,17,.14)}}
+/* "Begin hier" met getekende pijl (desktop) */
+.lk-hint{position:absolute;left:4px;top:-64px;display:flex;align-items:flex-end;gap:6px;white-space:nowrap;pointer-events:none;font-weight:800;font-size:15px;letter-spacing:-.01em;color:#111111;transform:rotate(-2deg);opacity:0;transition:opacity .5s ease}
+.bf-wrap.lure .lk-hint{opacity:1}
+.lk-hint small{display:block;font-size:12px;font-weight:600;color:#6B6B6B;margin-top:2px}
+.lk-hint svg{display:block;margin-bottom:-26px}
+.lk-hint path{stroke-dasharray:140;stroke-dashoffset:140;animation:lkDraw 1.2s ease 2.2s forwards}
+@keyframes lkDraw{to{stroke-dashoffset:0}}
+@media (max-width:900px){.lk-hint{display:none}}
+/* tikkende hand */
+.lk-hand{position:absolute;z-index:5;width:44px;height:44px;pointer-events:none;opacity:0;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.lk-hand.go{animation:lkTap 2.4s cubic-bezier(.4,0,.2,1) both}
+.lk-hand::after{content:"";position:absolute;left:4px;top:-2px;width:22px;height:22px;border-radius:50%;border:2px solid #111111;opacity:0}
+.lk-hand.go::after{animation:lkRipple 2.4s ease both}
+@keyframes lkTap{0%{opacity:0;transform:translate(40px,50px) scale(1.1)}22%{opacity:1;transform:translate(0,0) scale(1.1)}36%{transform:translate(0,0) scale(.88)}48%{transform:translate(0,0) scale(1)}78%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(14px,22px)}}
+@keyframes lkRipple{0%,34%{opacity:0;transform:scale(.4)}38%{opacity:.8}70%,100%{opacity:0;transform:scale(2.4)}}
+/* golf door de tegels */
+.bf-tiles.wave .bf-tile span{animation:lkHop .7s cubic-bezier(.3,1.5,.5,1) both}
+.bf-tiles.wave .bf-tile:nth-child(2) span{animation-delay:.09s}.bf-tiles.wave .bf-tile:nth-child(3) span{animation-delay:.18s}.bf-tiles.wave .bf-tile:nth-child(4) span{animation-delay:.27s}
+@keyframes lkHop{0%,100%{transform:none}40%{transform:translateY(-8px)}}
+/* levend puntje in de kop van het formulier */
+.lk-dot{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:#111111;margin-right:10px;vertical-align:1px}
+.lk-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#111111;animation:lkPing 1.8s ease-out infinite}
+@keyframes lkPing{0%{transform:scale(1);opacity:.6}100%{transform:scale(3);opacity:0}}
+/* aanmoediging per stap */
+.lk-cheer{position:absolute;left:50%;top:14px;z-index:6;transform:translate(-50%,-140%);background:#111111;color:#FFFFFF;font-size:14px;font-weight:700;padding:10px 16px;white-space:nowrap;pointer-events:none;opacity:0;box-shadow:0 10px 24px rgba(0,0,0,.22)}
+.lk-cheer.show{animation:lkCheer 2.2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes lkCheer{0%{opacity:0;transform:translate(-50%,-140%)}15%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-60%)}}
+.bf-bar.flash i{animation:lkFlash .8s ease}
+@keyframes lkFlash{50%{filter:brightness(2.2)}}
+/* duwtje als iemand scrolt zonder in te vullen */
+.lk-toast{position:fixed;left:18px;bottom:18px;z-index:45;max-width:340px;background:#FFFFFF;color:#111111;border:1.5px solid #111111;padding:18px 18px 16px;font-family:'Plus Jakarta Sans',Arial,sans-serif;box-shadow:0 18px 40px rgba(0,0,0,.18);transform:translateY(140%);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s ease}
+.lk-toast.show{transform:none;opacity:1}
+.lk-toast strong{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em;margin:0 26px 4px 0}
+.lk-toast p{margin:0 0 12px;font-size:14px;line-height:1.5;color:#6B6B6B}
+.lk-toast a{display:inline-flex;align-items:center;gap:8px;background:#111111;color:#FFFFFF;text-decoration:none;font-weight:700;font-size:14px;padding:12px 16px}
+.lk-toast button{position:absolute;right:8px;top:8px;width:32px;height:32px;border:0;background:none;font-size:22px;cursor:pointer;color:#6B6B6B}
+.lk-toast .lk-clock{display:inline-block;width:18px;height:18px;border:2px solid #111111;border-radius:50%;position:relative;vertical-align:-3px;margin-right:8px}
+.lk-toast .lk-clock::after{content:"";position:absolute;left:6px;top:2px;width:2px;height:6px;background:#111111;transform-origin:1px 6px;animation:lkHand 2s linear infinite}
+@keyframes lkHand{to{transform:rotate(360deg)}}
+@media (max-width:760px){.lk-toast{left:12px;right:12px;bottom:84px;max-width:none}}
+@media (prefers-reduced-motion:reduce){.bf-glow,.lk-hand,.lk-cheer,.bf-wrap.lure .bf,.lk-dot::after,.bf-tiles.wave .bf-tile span{animation:none!important}.lk-hand{display:none}.lk-hint path{stroke-dashoffset:0}}
