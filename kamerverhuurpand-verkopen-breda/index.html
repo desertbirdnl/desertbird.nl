@@ -68,6 +68,7 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}
 .soc:hover{background:#111111;color:#FFFFFF!important;border-color:#111111}
 footer .soc:hover{background:#FFFFFF;color:#111111!important;border-color:#FFFFFF}
 </style>
+<link rel="stylesheet" href="/assets/bod-form.css?v=1">
 </head>
 <body>
 <div style="font-family: 'Plus Jakarta Sans', Arial, sans-serif; color: #111111; background: #FFFFFF; overflow: hidden">
@@ -97,25 +98,88 @@ footer .soc:hover{background:#FFFFFF;color:#111111!important;border-color:#FFFFF
       </div>
     </div>
 
-    <div class="u2" style="background: #F4F4F4; padding: clamp(24px, 3vw, 40px)">
-      <div id="sent" hidden>
-        <div style="min-height: 420px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 18px">
-          <svg class="ok" width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="#111111"/><path d="M17 29l7 7 15-16" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <h2 style="margin: 0; font-size: 30px; font-weight: 800; letter-spacing: -.03em">Bedankt, uw aanvraag is binnen.</h2>
-          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #6B6B6B">Wij bellen u meestal binnen één werkdag terug.</p>
-        </div>
-      </div>
-      <div id="formwrap">
-        <h2 style="margin: 0 0 22px; font-size: 26px; font-weight: 800; letter-spacing: -.03em">Vraag een vrijblijvend bod aan</h2>
-        <form id="pform" aria-label="Pand aanbieden" novalidate style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
-          <div class="field" style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px"><label for="p-naam" style="font-size: 14px; font-weight: 700">Naam</label><input id="p-naam" name="naam" type="text" required autocomplete="name" placeholder="Uw volledige naam"></div><div class="field" style="min-width: 0; display: flex; flex-direction: column; gap: 8px"><label for="p-tel" style="font-size: 14px; font-weight: 700">Telefoon</label><input id="p-tel" name="telefoon" type="tel" autocomplete="tel" placeholder="06 …"></div><div class="field" style="min-width: 0; display: flex; flex-direction: column; gap: 8px"><label for="p-mail" style="font-size: 14px; font-weight: 700">E-mail</label><input id="p-mail" name="email" type="email" autocomplete="email" placeholder="naam@voorbeeld.nl"></div><div class="field" style="min-width: 0; display: flex; flex-direction: column; gap: 8px"><label for="p-adres" style="font-size: 14px; font-weight: 700">Adres van het pand</label><input id="p-adres" name="adres" type="text" autocomplete="street-address" placeholder="Straat, huisnummer"></div><div class="field" style="min-width: 0; display: flex; flex-direction: column; gap: 8px"><label for="p-plaats" style="font-size: 14px; font-weight: 700">Plaats</label><select id="p-plaats" name="plaats"><option>Breda</option><option>Tilburg</option><option>Eindhoven</option><option>Andere plaats</option></select></div><div class="field" style="min-width: 0; display: flex; flex-direction: column; gap: 8px"><label for="p-type" style="font-size: 14px; font-weight: 700">Type pand</label><select id="p-type" name="type"><option>Kamerverhuurpand</option><option>Studentenhuis</option><option>Woning</option><option>Anders</option></select></div><div class="field" style="min-width: 0; display: flex; flex-direction: column; gap: 8px"><label for="p-verh" style="font-size: 14px; font-weight: 700">Is het pand verhuurd?</label><select id="p-verh" name="verhuurd"><option>Ja</option><option>Deels</option><option>Nee</option></select></div><div class="field" style="min-width: 0; display: flex; flex-direction: column; gap: 8px"><label for="p-kamers" style="font-size: 14px; font-weight: 700">Aantal kamers of units</label><input id="p-kamers" name="kamers" type="text" inputmode="numeric" placeholder="Bijv. 6"></div><div class="field" style="min-width: 0; display: flex; flex-direction: column; gap: 8px"><label for="p-verg" style="font-size: 14px; font-weight: 700">Omzettingsvergunning?</label><select id="p-verg" name="vergunning"><option>Weet ik niet</option><option>Ja</option><option>Nee</option></select></div><div class="field" style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 8px"><label for="p-msg" style="font-size: 14px; font-weight: 700">Toelichting (optioneel)</label><textarea id="p-msg" name="toelichting" rows="4" placeholder="Bijv. staat van onderhoud, gewenste datum"></textarea></div>
-          <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="p-web">Website</label><input id="p-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-          <p id="ferr" role="alert" hidden style="grid-column: 1 / -1; margin: 0; font-size: 14px; font-weight: 600; color: #111111; background: #FFFFFF; padding: 12px 14px"></p>
-          <div style="grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 4px">
-            <span style="font-size: 13px; color: #6B6B6B; max-width: 30ch">We gebruiken uw gegevens alleen om op uw aanvraag te reageren. <a href="/privacy/" style="color:#6B6B6B">Privacy</a></span>
-            <button class="btn" type="submit" id="sendbtn" style="font: inherit; font-size: 15px; font-weight: 700; background: #111111; color: #FFFFFF; border: 0; padding: 17px 26px; cursor: pointer; display: inline-flex; align-items: center; gap: 10px">Verstuur aanvraag <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+    <div class="u2 bf" id="bodform">
+      <div class="bf-form">
+        <div class="bf-top"><span class="bf-kicker">Vrijblijvend bod</span><span class="bf-time"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5V8l2.3 1.5"/></svg>Nog ± <b>60</b> sec</span></div>
+        <div class="bf-bar" aria-hidden="true"><i></i></div>
+        <ol class="bf-dots" aria-hidden="true"><li class="on"><b>1</b><em>Locatie</em></li><li><b>2</b><em>Pand</em></li><li><b>3</b><em>Details</em></li><li><b>4</b><em>Contact</em></li></ol>
+        <form id="pform" aria-label="Pand aanbieden" novalidate>
+          <div class="bf-stage">
+            <fieldset class="bf-step on" data-auto aria-label="Stap 1 van 4: locatie">
+              <h2>Waar staat uw pand?</h2>
+              <p class="bf-sub">Kies de plaats. Binnen een minuut weten wij genoeg om u te bellen.</p>
+              <div class="bf-tiles" data-need="plaats" data-msg="Kies eerst waar uw pand staat.">
+                <label class="bf-tile"><input type="radio" name="plaats" value="Tilburg"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tilburg<small>en omgeving</small></span></label>
+                <label class="bf-tile"><input type="radio" name="plaats" value="Eindhoven"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Eindhoven<small>en omgeving</small></span></label>
+                <label class="bf-tile"><input type="radio" name="plaats" value="Breda" checked><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Breda<small>en omgeving</small></span></label>
+                <label class="bf-tile"><input type="radio" name="plaats" value="Andere plaats"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>Andere plaats<small>in Brabant</small></span></label>
+              </div>
+              <div class="bf-nav"><span></span><button type="button" class="bf-next" data-next>Volgende <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+            </fieldset>
+
+            <fieldset class="bf-step" aria-label="Stap 2 van 4: het pand">
+              <h2>Wat voor pand is het?</h2>
+              <p class="bf-sub">Goed bezig. Nog drie korte vragen.</p>
+              <div class="bf-tiles" data-need="type" data-msg="Kies wat voor pand het is.">
+                <label class="bf-tile"><input type="radio" name="type" value="Kamerverhuurpand"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-4h3v4M14 21v-4h3v4M7 12h3M14 12h3"/></svg>Kamerverhuurpand<small>meerdere kamers</small></span></label>
+                <label class="bf-tile"><input type="radio" name="type" value="Studentenhuis"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></svg>Studentenhuis<small>studenten als huurders</small></span></label>
+                <label class="bf-tile"><input type="radio" name="type" value="Woning"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v11h14V10"/><path d="M10 21v-6h4v6"/></svg>Woning<small>verhuurd of leeg</small></span></label>
+                <label class="bf-tile"><input type="radio" name="type" value="Anders"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.6"/></svg>Iets anders<small>bijv. bedrijfspand</small></span></label>
+              </div>
+              <span class="bf-q" id="q-verh">Is het pand nu verhuurd?</span>
+              <div class="bf-pills" role="radiogroup" aria-labelledby="q-verh">
+                <label class="bf-pill"><input type="radio" name="verhuurd" value="Ja"><span>Ja, volledig</span></label>
+                <label class="bf-pill"><input type="radio" name="verhuurd" value="Deels"><span>Deels</span></label>
+                <label class="bf-pill"><input type="radio" name="verhuurd" value="Nee"><span>Nee, leeg</span></label>
+              </div>
+              <div class="bf-nav"><button type="button" class="bf-back" data-back><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>Terug</button><button type="button" class="bf-next" data-next>Volgende <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+            </fieldset>
+
+            <fieldset class="bf-step" aria-label="Stap 3 van 4: details">
+              <h2>Een paar details</h2>
+              <p class="bf-sub">Alles is optioneel. Weet u iets niet? Sla het gerust over.</p>
+              <div class="bf-fl"><input id="p-adres" name="adres" type="text" autocomplete="street-address" placeholder=" "><label for="p-adres">Adres van het pand</label><svg class="ok" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#111"/><path d="M5.5 10.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <span class="bf-q" id="q-kamers">Aantal kamers of units</span>
+              <div class="bf-count"><button type="button" data-d="-1" aria-label="Eén minder">−</button><input id="p-kamers" name="kamers" type="number" inputmode="numeric" min="1" max="99" placeholder="–" aria-labelledby="q-kamers"><button type="button" data-d="1" aria-label="Eén meer">+</button></div>
+              <span class="bf-q" id="q-verg">Is er een omzettingsvergunning?</span>
+              <div class="bf-pills" role="radiogroup" aria-labelledby="q-verg">
+                <label class="bf-pill"><input type="radio" name="vergunning" value="Ja"><span>Ja</span></label>
+                <label class="bf-pill"><input type="radio" name="vergunning" value="Nee"><span>Nee</span></label>
+                <label class="bf-pill"><input type="radio" name="vergunning" value="Weet ik niet" checked><span>Weet ik niet</span></label>
+              </div>
+              <div class="bf-fl" style="margin-top:22px"><textarea id="p-msg" name="toelichting" rows="3" placeholder=" "></textarea><label for="p-msg">Nog iets dat we moeten weten?</label></div>
+              <div class="bf-nav"><button type="button" class="bf-back" data-back><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>Terug</button><button type="button" class="bf-next" data-next>Laatste stap <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+            </fieldset>
+
+            <fieldset class="bf-step" aria-label="Stap 4 van 4: contact">
+              <h2>Waar mogen we u bereiken?</h2>
+              <p class="bf-sub">Bijna klaar! Wij bellen u meestal binnen één werkdag.</p>
+              <div class="bf-fl"><input id="p-naam" name="naam" type="text" required autocomplete="name" placeholder=" "><label for="p-naam">Uw naam</label><svg class="ok" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#111"/><path d="M5.5 10.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="msg">Vul uw naam in.</span></div>
+              <div class="bf-row">
+                <div class="bf-fl"><input id="p-tel" name="telefoon" type="tel" autocomplete="tel" placeholder=" "><label for="p-tel">Telefoonnummer</label><svg class="ok" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#111"/><path d="M5.5 10.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="msg">Telefoon of e-mail is nodig.</span></div>
+                <div class="bf-fl"><input id="p-mail" name="email" type="email" autocomplete="email" placeholder=" "><label for="p-mail">E-mailadres</label><svg class="ok" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="#111"/><path d="M5.5 10.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="msg">Controleer uw e-mailadres.</span></div>
+              </div>
+              <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label for="p-web">Website</label><input id="p-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+              <p class="bf-note">We gebruiken uw gegevens alleen om op uw aanvraag te reageren. <a href="/privacy/">Privacy</a></p>
+              <div class="bf-nav"><button type="button" class="bf-back" data-back><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>Terug</button><button type="submit" class="bf-next" id="sendbtn">Ontvang mijn bod <span class="spin" aria-hidden="true"></span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+            </fieldset>
           </div>
+          <p class="bf-err" role="alert" hidden></p>
         </form>
+        <div class="bf-trust"><span>✓ 100% vrijblijvend</span><span>✓ Geen makelaarskosten</span><span>✓ Reactie binnen 1 werkdag</span></div>
+      </div>
+
+      <div class="bf-done" role="status" aria-live="polite">
+        <div class="bf-burst" aria-hidden="true"></div>
+        <div class="ring"><svg width="72" height="72" viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="28" fill="#111111"/><path d="M17 29l7 7 15-16" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h2 data-hallo>Bedankt!</h2>
+        <p class="bf-sub">Uw aanvraag is binnen. Zo gaat het verder:</p>
+        <ol class="bf-next-steps">
+          <li><b>1</b><div><strong>Wij bellen u terug</strong><span>Meestal binnen één werkdag, voor een kort gesprek.</span></div></li>
+          <li><b>2</b><div><strong>Eén bezichtiging</strong><span>Op een moment dat u uitkomt.</span></div></li>
+          <li><b>3</b><div><strong>Bod op papier</strong><span>Helder en vrijblijvend.</span></div></li>
+        </ol>
+        <a class="btn" href="https://wa.me/31684469870?text=Hallo%20DesertBird%2C%20ik%20heb%20net%20het%20formulier%20ingevuld." target="_blank" rel="noopener" style="text-decoration: none; background: #111111; color: #FFFFFF; font-weight: 700; font-size: 15px; padding: 16px 22px; display: inline-flex; align-items: center; gap: 10px">Liever nu al appen? WhatsApp ons</a>
       </div>
     </div>
   </section>
@@ -162,31 +226,6 @@ footer .soc:hover{background:#FFFFFF;color:#111111!important;border-color:#FFFFF
 </div>
 
 <a class="btn" href="https://wa.me/31684469870?text=Hallo%20DesertBird%2C%20ik%20wil%20graag%20mijn%20pand%20aanbieden." target="_blank" rel="noopener" aria-label="WhatsApp DesertBird" style="position: fixed; right: 18px; bottom: 18px; z-index: 30; background: #111111; color: #FFFFFF; text-decoration: none; font-family: 'Plus Jakarta Sans', Arial, sans-serif; font-weight: 700; font-size: 15px; padding: 14px 18px; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 8px 24px rgba(0,0,0,.2)"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg> WhatsApp</a>
-<script>
-(function(){
-  var HOOK='https://hook.eu1.make.com/06yjgrqqhlihpvjqrdand7cirt91q9ct';
-  var f=document.getElementById('pform'),sent=document.getElementById('sent'),wrap=document.getElementById('formwrap'),err=document.getElementById('ferr'),btn=document.getElementById('sendbtn');
-  function show(m){err.textContent=m;err.hidden=false}
-  f.addEventListener('submit',function(e){
-    e.preventDefault();err.hidden=true;
-    var d=new FormData(f),g=function(k){return String(d.get(k)||'').trim()};
-    if(!g('naam')){show('Vul uw naam in.');f.naam.focus();return}
-    if(!g('email')&&!g('telefoon')){show('Vul uw telefoonnummer of e-mailadres in, zodat wij kunnen reageren.');f.telefoon.focus();return}
-    if(g('email')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(g('email'))){show('Dit e-mailadres klopt niet helemaal.');f.email.focus();return}
-    btn.disabled=true;btn.style.opacity='.6';
-    var bericht='Pand aanbieden\nAdres: '+g('adres')+'\nPlaats: '+g('plaats')+'\nType: '+g('type')+'\nVerhuurd: '+g('verhuurd')+'\nKamers/units: '+g('kamers')+'\nOmzettingsvergunning: '+g('vergunning')+'\nToelichting: '+g('toelichting');
-    var body=new URLSearchParams();
-    body.append('naam',g('naam'));if(g('email'))body.append('email',g('email'));if(g('telefoon'))body.append('telefoon',g('telefoon'));
-    body.append('onderwerp','Ik wil een pand verkopen');body.append('bericht',bericht);
-    ['adres','plaats','type','verhuurd','kamers','vergunning','website'].forEach(function(k){if(g(k))body.append(k,g(k))});
-    var q=new URLSearchParams(location.search);['utm_source','utm_medium','utm_campaign','gclid','fbclid'].forEach(function(k){if(q.get(k))body.append(k,q.get(k))});
-    body.append('pagina',location.href);
-    fetch(HOOK,{method:'POST',mode:'no-cors',body:body}).then(function(){
-      wrap.hidden=true;sent.hidden=false;f.reset();
-      if(window.gtag)gtag('event','generate_lead');if(window.fbq)fbq('track','Lead');
-    }).catch(function(){show('Versturen lukte niet. Mail ons gerust op info@desertbird.nl.')}).finally(function(){btn.disabled=false;btn.style.opacity=''});
-  });
-})();
-</script>
+<script src="/assets/bod-form.js?v=1" defer></script>
 </body>
 </html>
