@@ -88,7 +88,7 @@
       root.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
       f.reset();
       if(window.gtag)gtag('event','generate_lead');if(window.fbq)fbq('track','Lead');
-    }).catch(function(){fail('Versturen lukte niet. Probeer het nog eens, of mail ons op info@desertbird.nl.')})
+    }).catch(function(){fail('Versturen lukte niet. Probeer het nog eens, of stuur ons een WhatsApp-bericht (06 84469870).')})
     .finally(function(){btn.disabled=false;btn.classList.remove('busy')});
   });
 
