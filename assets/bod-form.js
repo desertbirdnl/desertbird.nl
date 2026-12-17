@@ -80,7 +80,7 @@
     if(!g('email')&&!g('telefoon')){fail('Vul uw telefoonnummer of e-mailadres in, zodat wij kunnen reageren.',f.telefoon);return}
     if(g('email')&&!checks.email(g('email'))){fail('Dit e-mailadres klopt niet helemaal.',f.email);return}
     var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.classList.add('busy');
-    var bericht='Pand aanbieden\nAdres: '+g('adres')+'\nPlaats: '+g('plaats')+'\nType: '+g('type')+'\nVerhuurd: '+g('verhuurd')+'\nKamers/units: '+g('kamers')+'\nKale huur per maand: '+(g('huur')?'€ '+g('huur'):'')+'\nOmzettingsvergunning: '+g('vergunning')+'\nToelichting: '+g('toelichting');
+    var bericht='Pand aanbieden\nAdres: '+g('adres')+'\nPlaats: '+g('plaats')+'\nType: '+g('type')+'\nVerhuurd: '+g('verhuurd')+'\nKamers/units: '+g('kamers')+'\nKale huur per maand: '+(g('huur')?'€ '+g('huur'):'')+'\nOmzettingsvergunning: '+g('vergunning')+'\nToelichting: '+g('toelichting')+(window.dbBron?dbBron():'');
     var body=new URLSearchParams();
     body.append('naam',g('naam'));if(g('email'))body.append('email',g('email'));if(g('telefoon'))body.append('telefoon',g('telefoon'));
     body.append('onderwerp','Ik wil een pand verkopen');body.append('bericht',bericht);

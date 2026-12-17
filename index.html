@@ -74,6 +74,7 @@ footer .soc:hover{background:#FFFFFF;color:#111111!important;border-color:#FFFFF
 <link rel="canonical" href="https://desertbird.nl/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "DesertBird", "alternateName": ["DesertBird Real Estate", "desertbird.nl"], "url": "https://desertbird.nl/"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "DesertBird", "legalName": "DesertBird Real Estate B.V.", "url": "https://desertbird.nl/", "logo": "https://desertbird.nl/icon-512.png", "email": "info@desertbird.nl", "telephone": "+31684469870", "areaServed": ["Tilburg", "Eindhoven", "Breda"]}</script>
+<script src="/assets/bron.js?v=1"></script>
 </head>
 <body>
 
@@ -305,7 +306,7 @@ footer .soc:hover{background:#FFFFFF;color:#111111!important;border-color:#FFFFF
     if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){show('Dit e-mailadres klopt niet helemaal.');f.email.focus();return}
     if(!msg){show('Schrijf kort waar we je mee kunnen helpen.');f.bericht.focus();return}
     btn.disabled=true;btn.style.opacity='.6';
-    var body=new URLSearchParams();d.forEach(function(v,k){v=String(v).trim();if(v)body.append(k,v)});body.append('pagina',location.href);
+    var body=new URLSearchParams();d.forEach(function(v,k){v=String(v).trim();if(k==='bericht'&&window.dbBron)v+=dbBron();if(v)body.append(k,v)});body.append('pagina',location.href);
     fetch(HOOK,{method:'POST',mode:'no-cors',body:body}).then(function(){
       wrap.hidden=true;sent.hidden=false;f.reset();
     }).catch(function(){show('Versturen lukte niet. Mail ons gerust op info@desertbird.nl.')}).finally(function(){btn.disabled=false;btn.style.opacity=''});
