@@ -134,3 +134,9 @@
 .bf-hint{display:block;margin-top:6px;font-size:13px;color:#6B6B6B}
 .bf-huur input{padding-left:16px}
 @media (max-width:520px){.bf-kicker{letter-spacing:.16em;white-space:nowrap}.bf-time{white-space:nowrap}}
+/* korte versie (dec 2026): WhatsApp opvallend */
+.bf-wa{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;background:#25D366;color:#FFFFFF!important;text-decoration:none;font-weight:800;font-size:16px;padding:16px 20px;transition:transform .2s,background .2s}
+.bf-wa:hover{background:#1EBE5A;transform:translateY(-1px)}
+.bf-wa svg{width:22px;height:22px}
+.wa-green{background:#25D366!important;color:#FFFFFF!important;border-color:#25D366!important}
+#bodform .bf-step .bf-fl + .bf-fl{margin-top:12px}

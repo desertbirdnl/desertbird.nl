@@ -30,6 +30,9 @@
     if(top<0)root.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
   }
 
+  // korte versie: start meten bij eerste invoer
+  f.addEventListener('focusin',function(){if(!root.dataset.started){root.dataset.started=1;track('form_start')}});
+
   // tegel kiezen = automatisch door naar de volgende stap
   root.querySelectorAll('[data-auto] input').forEach(function(i){
     i.addEventListener('click',function(){var s=steps.indexOf(i.closest('.bf-step'));setTimeout(function(){if(cur===s)go(s+1)},reduce?0:420)});
@@ -69,7 +72,7 @@
 
   // Enter in een tekstveld = volgende stap
   f.addEventListener('keydown',function(e){
-    if(e.key==='Enter'&&e.target.tagName==='INPUT'&&cur<steps.length-1){e.preventDefault();var b=steps[cur].querySelector('[data-next]');if(b)b.click()}
+    if(e.key==='Enter'&&e.target.tagName==='INPUT'&&cur<steps.length-1&&steps.length>1){e.preventDefault();var b=steps[cur].querySelector('[data-next]');if(b)b.click()}
   });
 
   f.addEventListener('submit',function(e){
@@ -77,8 +80,8 @@
     if(cur<steps.length-1){var b=steps[cur].querySelector('[data-next]');if(b)b.click();return}
     err.hidden=true;
     if(!g('naam')){fail('Vul uw naam in, dan weten we wie we mogen bellen.',f.naam);return}
-    if(!g('email')&&!g('telefoon')){fail('Vul uw telefoonnummer of e-mailadres in, zodat wij kunnen reageren.',f.telefoon);return}
-    if(g('email')&&!checks.email(g('email'))){fail('Dit e-mailadres klopt niet helemaal.',f.email);return}
+    if(!checks.telefoon(g('telefoon'))){fail('Vul uw telefoonnummer in, dan bellen wij u.',f.telefoon);return}
+    if(!g('plaats')){fail('Kies in welke stad het pand staat.');return}
     var btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.classList.add('busy');
     var bericht='Pand aanbieden\nAdres: '+g('adres')+'\nPlaats: '+g('plaats')+'\nType: '+g('type')+'\nVerhuurd: '+g('verhuurd')+'\nKamers/units: '+g('kamers')+'\nKale huur per maand: '+(g('huur')?'€ '+g('huur'):'')+'\nOmzettingsvergunning: '+g('vergunning')+'\nToelichting: '+g('toelichting')+(window.dbBron?dbBron():'');
     var body=new URLSearchParams();
